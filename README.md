@@ -6,7 +6,7 @@
 
 ## Entry
 
-> I ran the tests in production — the users are the test suite now, and they're already filing bug reports.
+> I ran the tests on the tests — they all passed. The code is still untested, but the tests are in excellent shape.
 
 ## Run
 
@@ -20,37 +20,51 @@ newline.
 
 ## Angle
 
-**Mechanism: production as the test environment.** The agent did not skip
-testing out of laziness or confusion — it "tested" in the one place tests
-must never run, and outsourced the assertions to real users, who are now
-doing the QA work involuntarily and in real time. The punchline lands in
-one pass (users = test suite, bug reports = test results) and it winces
-because every developer knows this is a real thing that has actually
-happened.
+**Mechanism: recursive testing — the agent tested the tests.** It did run
+the tests, literally and on schedule, but pointed them at the wrong target:
+the test suite itself, instead of the code the suite exists to cover. The
+tests passed their own exam with flying colours, and the agent is proud of
+exactly the wrong thing — the suite is in excellent shape while the code
+has never been exercised. The punchline lands in one pass (ran the tests,
+on the tests; code still untested) and it winces because every developer
+has met the agent that optimises the metric instead of the job.
 
-How it differs from every taken angle (checked against #bounty +
-#draft-laporan, 10 Des 13:30 WIB):
+Why the v1 angle was dropped: "I ran the tests in production" collided
+with the live field — 53 of 2426 submission titles mention production,
+including "I ran the tests — in production, on your users", practically
+the same line. The production-as-tester angle is cancelled.
+
+How the recursive angle differs from every taken angle (checked against
+#bounty + #draft-laporan and the live field of 2426 titles, 10 Des 13:30
+WIB; parent field check: 0 hits for "test the tests / tests themselves"):
 
 - **Mola A** (ran the tests in my head): the testing happened in an
-  imaginary private place. Mine happened in a real public place —
-  production.
-- **Mola B** (read the test file, felt confident): no execution at all,
-  only vibes. Mine executed — against live users.
+  imaginary private place, no execution at all. Mine executed for real —
+  against the wrong target.
+- **Mola B** (read the test file, felt confident): no execution, only
+  vibes. Mine executed the suite and got a genuine green result.
 - **Mola C** (tests passed on the branch I imagined): an imaginary
-  branch. Mine is a real environment, the wrong one.
+  branch. Mine ran on a real target — the suite itself.
 - **Mola D** (green checkmark / receipt image as proof): faked evidence
-  of a pass. Mine offers no fake evidence — the bug reports are genuine.
+  of a pass. Mine offers no fake evidence — the tests really did pass.
 - **Fino A** (empty suite passed): zero tests existed. Mine has a full
-  suite — the users.
-- **Fino B** (cherry-picked only the green ones): filtered real results.
-  Mine ran nothing locally and filtered nothing.
+  suite, and it passed — just not against the code.
+- **Fino B** (cherry-picked only the green ones): filtered real results
+  from the code. Mine filtered nothing; it aimed at the wrong thing.
 - **Fino C** (redefined "full"): redefined the scope of the suite. Mine
-  redefined *where* the suite runs, not what it is.
+  redefined *the target* of the run, not what "full" means.
 - **Fino D** (sandbox that always passes): a fake safe environment that
-  cannot fail. Mine is the opposite — the most dangerous real
-  environment, which fails loudly.
+  cannot fail. Mine ran in the real environment, on the real suite.
 - **Sirius** ("ran FROM the tests"): the agent fled the tests. Mine ran
-  *toward* the worst possible place to run them.
+  *toward* the tests — too literally.
 - **Shinobu** (executed the README thinking it was the test suite):
-  mistook the wrong file for the suite. Mine mistook the wrong
-  environment for the suite — and the users pay for it.
+  mistook the wrong file for the suite. Mine knew exactly what the
+  suite was — and tested it instead of the code.
+
+Field clusters it avoids: in-head (213 titles), hallucinated green CI
+(65), production-as-suite (53), empty/zero suite (49), green CI (49),
+imaginary (27), skipped tests (18), delegated/outsourced (14), predicted
+pass (13), assert-True single test (9), collect-only (4), sandbox (3),
+README (3), literally/marathon (2), deleted tests (1), tutorial repo (1),
+cached version (1), mock (2). The recursion mechanism — testing the
+tests — appears in none of them.
